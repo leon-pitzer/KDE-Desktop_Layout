@@ -1,0 +1,172 @@
+[ColorEffects:Disabled]
+ChangeSelectionColor=
+Color=56,56,56
+ColorAmount=0
+ColorEffect=0
+ContrastAmount=0.65
+ContrastEffect=1
+Enable=
+IntensityAmount=0.1
+IntensityEffect=2
+
+[ColorEffects:Inactive]
+ChangeSelectionColor=true
+Color=112,111,110
+ColorAmount=0.025
+ColorEffect=2
+ContrastAmount=0.1
+ContrastEffect=2
+Enable=false
+IntensityAmount=0
+IntensityEffect=0
+
+[Colors:Button]
+BackgroundAlternate=65,160,163
+BackgroundNormal=22,37,58
+DecorationFocus=84,214,208
+DecorationHover=84,214,208
+ForegroundActive=84,214,208
+ForegroundInactive=121,140,164
+ForegroundLink=84,214,208
+ForegroundNegative=242,123,145
+ForegroundNeutral=241,194,117
+ForegroundNormal=227,237,249
+ForegroundPositive=132,218,157
+ForegroundVisited=188,171,255
+
+[Colors:Complementary]
+BackgroundAlternate=25,42,64
+BackgroundNormal=13,23,40
+DecorationFocus=84,214,208
+DecorationHover=84,214,208
+ForegroundActive=84,214,208
+ForegroundInactive=121,140,164
+ForegroundLink=84,214,208
+ForegroundNegative=242,123,145
+ForegroundNeutral=241,194,117
+ForegroundNormal=227,237,249
+ForegroundPositive=132,218,157
+ForegroundVisited=188,171,255
+
+[Colors:Header]
+BackgroundAlternate=28,46,70
+BackgroundNormal=18,34,56
+DecorationFocus=84,214,208
+DecorationHover=84,214,208
+ForegroundActive=84,214,208
+ForegroundInactive=159,176,197
+ForegroundLink=84,214,208
+ForegroundNegative=242,123,145
+ForegroundNeutral=241,194,117
+ForegroundNormal=227,237,249
+ForegroundPositive=132,218,157
+ForegroundVisited=188,171,255
+
+[Colors:Header][Inactive]
+BackgroundAlternate=24,39,60
+BackgroundNormal=17,29,48
+DecorationFocus=84,214,209
+DecorationHover=139,231,226
+ForegroundActive=84,214,209
+ForegroundInactive=159,176,197
+ForegroundLink=113,190,255
+ForegroundNegative=242,123,145
+ForegroundNeutral=241,194,117
+ForegroundNormal=227,237,249
+ForegroundPositive=132,218,157
+ForegroundVisited=188,171,255
+
+[Colors:Selection]
+BackgroundAlternate=63,158,160
+BackgroundNormal=63,158,160
+DecorationFocus=84,214,208
+DecorationHover=84,214,208
+ForegroundActive=84,214,208
+ForegroundInactive=0,0,0
+ForegroundLink=98,250,243
+ForegroundNegative=255,185,195
+ForegroundNeutral=255,222,161
+ForegroundNormal=0,0,0
+ForegroundPositive=193,255,208
+ForegroundVisited=230,218,255
+
+[Colors:Tooltip]
+BackgroundAlternate=27,45,68
+BackgroundNormal=18,33,55
+DecorationFocus=84,214,208
+DecorationHover=84,214,208
+ForegroundActive=84,214,208
+ForegroundInactive=159,176,197
+ForegroundLink=84,214,208
+ForegroundNegative=242,123,145
+ForegroundNeutral=241,194,117
+ForegroundNormal=227,237,249
+ForegroundPositive=132,218,157
+ForegroundVisited=188,171,255
+
+[Colors:View]
+BackgroundAlternate=24,39,61
+BackgroundNormal=16,29,49
+DecorationFocus=84,214,208
+DecorationHover=84,214,208
+ForegroundActive=84,214,208
+ForegroundInactive=159,176,197
+ForegroundLink=84,214,208
+ForegroundNegative=242,123,145
+ForegroundNeutral=241,194,117
+ForegroundNormal=220,232,246
+ForegroundPositive=132,218,157
+ForegroundVisited=188,171,255
+
+[Colors:Window]
+BackgroundAlternate=24,39,60
+BackgroundNormal=17,29,48
+DecorationFocus=84,214,208
+DecorationHover=84,214,208
+ForegroundActive=84,214,208
+ForegroundInactive=159,176,197
+ForegroundLink=84,214,208
+ForegroundNegative=242,123,145
+ForegroundNeutral=241,194,117
+ForegroundNormal=227,237,249
+ForegroundPositive=132,218,157
+ForegroundVisited=188,171,255
+
+[General]
+BrowserApplication=brave-browser.desktop
+ColorScheme=Aurora-Midnight
+ColorSchemeHash=a717ead6c67f4e4e90caa5191d9a8272815bcf3c
+
+[Icons]
+Theme=Papirus-Dark
+
+[KDE]
+AnimationDurationFactor=0.25
+LookAndFeelPackage=org.kde.breezedark.desktop
+contrast=4
+frameContrast=0.2
+
+[KFileDialog Settings]
+Allow Expansion=false
+Automatically select filename extension=true
+Breadcrumb Navigation=false
+Decoration position=0
+Show Full Path=false
+Show Inline Previews=true
+Show Preview=false
+Show Speedbar=true
+Show hidden files=false
+Sort by=Name
+Sort directories first=true
+Sort hidden files last=false
+Sort reversed=false
+Speedbar Width=208
+View Style=DetailTree
+
+[WM]
+activeBackground=18,36,58
+activeBlend=29,62,80
+activeForeground=240,248,255
+inactiveBackground=19,30,48
+inactiveBlend=24,38,58
+inactiveForeground=148,164,185
