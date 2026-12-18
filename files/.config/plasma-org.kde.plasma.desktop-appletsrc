@@ -5,6 +5,30 @@ RightButton;NoModifier=org.kde.contextmenu
 [ActionPlugins][1]
 RightButton;NoModifier=org.kde.contextmenu
 
+[Containments][1]
+ItemGeometries-1920x1080=
+ItemGeometriesHorizontal=
+activityId=@AKTIVITAET@
+formfactor=0
+immutability=1
+lastScreen=0
+location=0
+plugin=org.kde.plasma.folder
+wallpaperplugin=org.kde.image
+
+[Containments][1][General]
+alignment=0
+arrangement=0
+changedPositions={"desktop:/Fortnite.desktop":["1920x1080","0","1"],"desktop:/Presence-Guard-Windows":["1920x1080","0","3"]}
+iconSize=2
+lastResolution=1920x1080
+positions={"1920x1080":["11","20","desktop:/Fortnite.desktop","0","1","desktop:/Vylqora-backup","0","19","desktop:/backrooms-build","1","19","desktop:/Steam.desktop","1","0","desktop:/Presence-Guard","0","2","desktop:/com.jetbrains.WebStorm.desktop","10","19","desktop:/Presence-Guard-Windows","0","3","desktop:/Modrinth App.desktop","0","0","desktop:/idea.desktop","9","19"]}
+sortMode=-1
+
+[Containments][1][Wallpaper][org.kde.image][General]
+Image=file://@HOME@/.local/share/wallpapers/Aurora-Dock.png
+SlidePaths=@HOME@/.local/share/wallpapers/,/usr/share/wallpapers/
+
 [Containments][2]
 activityId=
 formfactor=2
@@ -37,7 +61,7 @@ globalSettings={"panel":{"normal":{"enabled":true,"blurBehind":true,"backgroundC
 hideWidget=true
 isEnabled=true
 lastPreset=/usr/share/plasma/plasmoids/luisbocanegra.panel.colorizer/contents/ui/presets/Dock/
-panelWidgets=[{"id":7,"name":"org.kde.plasma.systemtray","title":"Systemabschnitt der Kontrollleiste","icon":"preferences-desktop-notification","inTray":false},{"id":20,"name":"org.kde.plasma.digitalclock","title":"Digitale Uhr","icon":"preferences-system-time","inTray":false},{"id":26,"name":"luisbocanegra.panel.colorizer","title":"Panel Colorizer","icon":"desktop","inTray":false},{"id":-1,"name":"chrome_status_icon_1@ChatGPT","title":"ChatGPT","icon":"","inTray":true},{"id":-1,"name":"IFAAiYsBjc","title":"warp-taskbar","icon":"/usr/lib/warp/data/flutter_assets/assets/tray_icons/pngs/connected.png","inTray":true},{"id":-1,"name":"org.kde.plasma.clipboard","title":"Zwischenablage","icon":"klipper-symbolic","inTray":true},{"id":-1,"name":"org.kde.plasma.volume","title":"Lautstärke","icon":"audio-volume-high-symbolic","inTray":true},{"id":-1,"name":"plasmashell_microphone","title":"Mikrofon","icon":"microphone-sensitivity-medium-symbolic","inTray":true},{"id":-1,"name":"org.kde.plasma.systemtray.expand","title":"Ausgeblendete Symbole anzeigen","icon":"arrow-down","inTray":true}]
+panelWidgets=[{"id":7,"name":"org.kde.plasma.systemtray","title":"Systemabschnitt der Kontrollleiste","icon":"preferences-desktop-notification","inTray":false},{"id":20,"name":"org.kde.plasma.digitalclock","title":"Digitale Uhr","icon":"preferences-system-time","inTray":false},{"id":26,"name":"luisbocanegra.panel.colorizer","title":"Panel Colorizer","icon":"desktop","inTray":false},{"id":-1,"name":"chrome_status_icon_1@ChatGPT","title":"ChatGPT","icon":"","inTray":true},{"id":-1,"name":"IFAAiYsBjc","title":"warp-taskbar","icon":"/usr/lib/warp/data/flutter_assets/assets/tray_icons/pngs/connected.png","inTray":true},{"id":-1,"name":"org.kde.plasma.clipboard","title":"Zwischenablage","icon":"klipper-symbolic","inTray":true},{"id":-1,"name":"org.kde.plasma.volume","title":"Lautstärke","icon":"audio-volume-high-symbolic","inTray":true},{"id":-1,"name":"plasmashell_microphone","title":"Mikrofon","icon":"microphone-sensitivity-medium-symbolic","inTray":true},{"id":-1,"name":"org.kde.plasma.networkmanagement","title":"Netzwerke","icon":"network-wireless-80-symbolic","inTray":true},{"id":-1,"name":"org.kde.plasma.systemtray.expand","title":"Ausgeblendete Symbole anzeigen","icon":"arrow-down","inTray":true}]
 pluginFound=true
 
 [Containments][2][Applets][7]
@@ -136,3 +160,19 @@ pluginFound=true
 
 [Containments][23][General]
 AppletOrder=24;25;27
+
+[Containments][28]
+ItemGeometries-1920x1080=
+ItemGeometries-320x240=
+ItemGeometriesHorizontal=
+activityId=@AKTIVITAET@
+formfactor=0
+immutability=1
+lastScreen=1
+location=0
+plugin=org.kde.plasma.folder
+wallpaperplugin=org.kde.image
+
+[ScreenMapping]
+itemsOnDisabledScreens=
+screenMapping=desktop:/Fortnite.desktop,0,@AKTIVITAET@,desktop:/modrinth-app.desktop,0,@AKTIVITAET@,desktop:/Presence-Guard-Windows,0,@AKTIVITAET@,desktop:/idea.desktop,0,@AKTIVITAET@,desktop:/Steam.desktop,0,@AKTIVITAET@,desktop:/com.jetbrains.WebStorm.desktop,0,@AKTIVITAET@,desktop:/discord.desktop,0,@AKTIVITAET@,desktop:/steam.desktop,0,@AKTIVITAET@,desktop:/trash:⁄.desktop,0,@AKTIVITAET@,desktop:/Presence-Guard,0,@AKTIVITAET@,desktop:/Modrinth App.desktop,0,@AKTIVITAET@,desktop:/backrooms-build,0,@AKTIVITAET@,desktop:/Vylqora-backup,0,@AKTIVITAET@

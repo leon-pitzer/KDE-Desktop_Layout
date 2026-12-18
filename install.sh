@@ -6,6 +6,7 @@ BRANCH="main"
 BEZUGSHOEHE=1080
 
 OHNE_KUERZEL=0
+FENSTERREGELN=0
 TROCKENLAUF=0
 JA=0
 
@@ -16,6 +17,7 @@ KDE-Desktop-Layout installieren
 Aufruf: bash install.sh [Optionen]
 
   --trockenlauf     Nur anzeigen, was erkannt und angepasst würde. Ändert nichts.
+  --fensterregeln   Zusätzlich die KWin-Fensterregeln (optional/fensterregeln) installieren.
   --ohne-kuerzel    Tastenkürzel (kglobalshortcutsrc) nicht übernehmen.
   --ja              Rückfragen automatisch mit "ja" beantworten.
   --hilfe           Diese Hilfe anzeigen.
@@ -25,6 +27,7 @@ EOF
 for arg in "$@"; do
     case "$arg" in
         --trockenlauf) TROCKENLAUF=1 ;;
+        --fensterregeln) FENSTERREGELN=1 ;;
         --ohne-kuerzel) OHNE_KUERZEL=1 ;;
         --ja) JA=1 ;;
         --hilfe|-h) hilfe; exit 0 ;;
@@ -99,6 +102,9 @@ f = max(0.85, min(1.6, f))
 print(round(f, 3))
 ")"
 
+LOG_B="$(python3 -c "print(round($BREITE / $SKALIERUNG))")"
+LOG_H="$(python3 -c "print(round($HOEHE / $SKALIERUNG))")"
+
 info "Erkannter Hauptbildschirm: $BS_NAME, ${BREITE}x${HOEHE}, Skalierung $SKALIERUNG"
 info "Leistenfaktor gegenüber 1920x1080 (Skalierung 1): $FAKTOR"
 
@@ -125,19 +131,31 @@ echo "Dieses Skript ersetzt deine aktuellen Plasma-Einstellungen (Leisten, Farbe
 echo "Vorher wird ein Backup in ~/plasma-backup-<Datum> angelegt."
 frage "Fortfahren?" || { echo "Abgebrochen."; exit 0; }
 
+NOCONFIRM=()
+[ "$JA" -eq 1 ] && NOCONFIRM=(--noconfirm)
+
+installiere_aus_aur() {
+    local paket="$1"
+    local ziel="$TMP/aur-$paket"
+    command -v git >/dev/null 2>&1 && command -v makepkg >/dev/null 2>&1 || return 1
+    git clone --depth 1 "https://aur.archlinux.org/$paket.git" "$ziel" >/dev/null 2>&1 || return 1
+    ( cd "$ziel" && makepkg -si --needed "${NOCONFIRM[@]}" )
+}
+
 if [ "${#FEHLENDE[@]}" -gt 0 ]; then
     for paket in "${FEHLENDE[@]}"; do
         if pacman -Si "$paket" >/dev/null 2>&1; then
             info "Installiere $paket"
-            sudo pacman -S --needed "$paket" || echo "Warnung: $paket konnte nicht installiert werden."
+            sudo pacman -S --needed "${NOCONFIRM[@]}" "$paket" || echo "Warnung: $paket konnte nicht installiert werden."
         elif command -v paru >/dev/null 2>&1; then
             info "Installiere $paket aus dem AUR (paru)"
-            paru -S --needed "$paket" || echo "Warnung: $paket konnte nicht installiert werden."
+            paru -S --needed "${NOCONFIRM[@]}" "$paket" || echo "Warnung: $paket konnte nicht installiert werden."
         elif command -v yay >/dev/null 2>&1; then
             info "Installiere $paket aus dem AUR (yay)"
-            yay -S --needed "$paket" || echo "Warnung: $paket konnte nicht installiert werden."
+            yay -S --needed "${NOCONFIRM[@]}" "$paket" || echo "Warnung: $paket konnte nicht installiert werden."
         else
-            echo "Warnung: $paket ist nicht in den Repos. Bitte aus dem AUR installieren, sonst fehlt der Leistenfarbeffekt."
+            info "Installiere $paket aus dem AUR (makepkg)"
+            installiere_aus_aur "$paket" || echo "Warnung: $paket konnte nicht installiert werden. Manuell: https://aur.archlinux.org/packages/$paket"
         fi
     done
 fi
@@ -169,76 +187,74 @@ AUSSCHLUSS=()
 [ "$OHNE_KUERZEL" -eq 1 ] && AUSSCHLUSS+=(--exclude=kglobalshortcutsrc)
 ( cd "$QUELLE" && tar cf - "${AUSSCHLUSS[@]}" . ) | tar xf - -C "$HOME" || fehler "Kopieren fehlgeschlagen."
 
+if [ "$FENSTERREGELN" -eq 1 ]; then
+    OPTIONAL="$(dirname "$QUELLE")/optional/fensterregeln"
+    if [ -d "$OPTIONAL" ]; then
+        info "Installiere Fensterregeln"
+        ( cd "$OPTIONAL" && find . -type f ) | while IFS= read -r datei; do
+            if [ -e "$HOME/$datei" ]; then
+                mkdir -p "$BACKUP/$(dirname "$datei")"
+                cp -a "$HOME/$datei" "$BACKUP/$datei"
+            fi
+        done
+        ( cd "$OPTIONAL" && tar cf - . ) | tar xf - -C "$HOME" || fehler "Fensterregeln konnten nicht kopiert werden."
+    else
+        echo "Warnung: Ordner optional/fensterregeln nicht gefunden."
+    fi
+fi
+
 info "Stelle Bildschirmeinstellungen dieses PCs wieder her"
 [ -n "$SKAL_FAKTOREN" ] && kwriteconfig6 --file kdeglobals --group KScreen --key ScreenScaleFactors "$SKAL_FAKTOREN"
 [ -n "$XWAYLAND_SKAL" ] && kwriteconfig6 --file kdeglobals --group KScreen --key XwaylandClientsScale "$XWAYLAND_SKAL"
 
-info "Übernehme Desktop (Hintergrundbild, Symbole) von diesem PC"
-python3 - "$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc" "$BACKUP/.config/plasma-org.kde.plasma.desktop-appletsrc" <<'EOF'
-import os, re, sys
+info "Richte Desktop ein (Hintergrundbild, Symbole)"
+AKTIVITAET="$(qdbus6 org.kde.ActivityManager /ActivityManager/Activities CurrentActivity 2>/dev/null)"
+[ -z "$AKTIVITAET" ] && AKTIVITAET="$(kreadconfig6 --file kactivitymanagerdrc --group main --key currentActivity)"
+sed -i -e "s#@HOME@#$HOME#g" -e "s#@AKTIVITAET@#$AKTIVITAET#g" "$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc"
+python3 - "$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc" "$LOG_B" "$LOG_H" <<'EOF'
+import json, re, sys
 
-neu_pfad, alt_pfad = sys.argv[1], sys.argv[2]
-if not os.path.exists(alt_pfad):
-    print("    Keine vorhandene Desktop-Konfiguration gefunden.")
-    sys.exit(0)
-
-def lesen(pfad):
-    abschnitte, aktuell = [], None
-    for zeile in open(pfad, encoding="utf-8").read().split("\n"):
-        if zeile.startswith("["):
-            aktuell = [zeile, []]
-            abschnitte.append(aktuell)
-        elif aktuell is not None:
-            aktuell[1].append(zeile)
-    return abschnitte
-
-neu, alt = lesen(neu_pfad), lesen(alt_pfad)
-
-belegt = set()
-for kopf, _ in neu:
-    belegt.update(int(n) for n in re.findall(r"\[(?:Containments|Applets)\]\[(\d+)\]", kopf))
-
-ordner = set()
-for kopf, rumpf in alt:
-    m = re.match(r"^\[Containments\]\[(\d+)\]$", kopf)
-    if m and "plugin=org.kde.plasma.folder" in rumpf:
-        ordner.add(m.group(1))
-
-umbenennung = {}
-naechste = max(belegt | {int(i) for i in ordner} | {0}) + 1
-for i in sorted(ordner, key=int):
-    if int(i) in belegt:
-        umbenennung[i] = str(naechste)
-        naechste += 1
-    else:
-        umbenennung[i] = i
-
-ausgabe = []
-for kopf, rumpf in neu:
-    ausgabe.append(kopf)
-    ausgabe.extend(rumpf)
-    while ausgabe and ausgabe[-1] == "":
-        ausgabe.pop()
-    ausgabe.append("")
-
-uebernommen = 0
-for kopf, rumpf in alt:
-    m = re.match(r"^\[Containments\]\[(\d+)\]", kopf)
-    if m and m.group(1) in ordner:
-        kopf = "[Containments][%s]" % umbenennung[m.group(1)] + kopf[m.end():]
-    elif kopf.startswith("[ScreenMapping]"):
-        pass
-    else:
+pfad, breite, hoehe = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+ziel = "%dx%d" % (breite, hoehe)
+zeilen = open(pfad, encoding="utf-8").read().split("\n")
+abschnitt = ""
+angepasst = 0
+for i, z in enumerate(zeilen):
+    if z.startswith("["):
+        abschnitt = z
+    if not re.match(r"^\[Containments\]\[\d+\]\[General\]$", abschnitt):
         continue
-    ausgabe.append(kopf)
-    ausgabe.extend(rumpf)
-    while ausgabe and ausgabe[-1] == "":
-        ausgabe.pop()
-    ausgabe.append("")
-    uebernommen += 1
-
-open(neu_pfad, "w", encoding="utf-8").write("\n".join(ausgabe))
-print("    %d Abschnitte übernommen." % uebernommen)
+    m = re.match(r"^positions=(.*)$", z)
+    if m:
+        daten = json.loads(m.group(1))
+        if daten and ziel not in daten:
+            quelle = next(iter(daten))
+            qb, qh = (int(x) for x in quelle.split("x"))
+            werte = daten[quelle]
+            reihen_alt, spalten_alt = int(werte[0]), int(werte[1])
+            reihen_neu = max(1, round(reihen_alt * hoehe / qh))
+            spalten_neu = max(1, round(spalten_alt * breite / qb))
+            neu = [str(reihen_neu), str(spalten_neu)]
+            rest = werte[2:]
+            for k in range(0, len(rest) - 2, 3):
+                name, r, c = rest[k], int(rest[k + 1]), int(rest[k + 2])
+                if r >= reihen_alt / 2:
+                    r += reihen_neu - reihen_alt
+                if c >= spalten_alt / 2:
+                    c += spalten_neu - spalten_alt
+                r = min(max(r, 0), reihen_neu - 1)
+                c = min(max(c, 0), spalten_neu - 1)
+                neu += [name, str(r), str(c)]
+            daten[ziel] = neu
+            zeilen[i] = "positions=" + json.dumps(daten, separators=(",", ":"), ensure_ascii=False)
+            angepasst += 1
+    if z.startswith("lastResolution="):
+        zeilen[i] = "lastResolution=" + ziel
+open(pfad, "w", encoding="utf-8").write("\n".join(zeilen))
+if angepasst:
+    print("    Symbolpositionen auf %s umgerechnet." % ziel)
+else:
+    print("    Symbolpositionen passen bereits zu %s." % ziel)
 EOF
 
 info "Passe Leistenhöhe an die Auflösung an"
